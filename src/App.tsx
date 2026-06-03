@@ -9,6 +9,7 @@ import { ShareModal } from './components/ShareModal';
 import { Tutorial } from './components/Tutorial';
 import { GameOverModal } from './components/GameOverModal';
 import { LoadingScreen } from './components/LoadingScreen';
+import { Resume } from './components/Resume';
 import './App.css';
 
 function App() {
@@ -28,6 +29,7 @@ function App() {
   const [showLeaderboard, setShowLeaderboard] = useState(false);
   const [showAchievements, setShowAchievements] = useState(false);
   const [showShare, setShowShare] = useState(false);
+  const [showResume, setShowResume] = useState(false);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -76,6 +78,10 @@ function App() {
               score={gameState.score} 
               bestScore={gameState.bestScore} 
             />
+            <button className="resume-btn" onClick={() => setShowResume(true)}>
+              <span className="btn-icon">👤</span>
+              <span className="btn-text">简历</span>
+            </button>
           </div>
         </header>
 
@@ -131,6 +137,7 @@ function App() {
         onRestart={restart}
         onClose={restart}
       />
+      <Resume isOpen={showResume} onClose={() => setShowResume(false)} />
     </>
   );
 }
